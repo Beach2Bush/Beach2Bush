@@ -37,6 +37,12 @@
     <p>Prints, collaborations or a chat about a shot: find me on Instagram or drop a line.</p>
     <a class="button" href="https://www.instagram.com/beach2bushonline/" target="_blank">Follow on Instagram</a>
   </section>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <p class="caption" id="lightboxCap"></p>
+</div>
 </main>
 
 <footer>
@@ -83,6 +89,24 @@ if (photos.length === 0) {
     grid.appendChild(fig);
   });
 }
+
+// Lightbox: click a gallery pic for the full-screen view
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+const lbCap = document.getElementById('lightboxCap');
+document.getElementById('lightboxClose').addEventListener('click', () => lb.classList.remove('open'));
+lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+grid.addEventListener('click', (e) => {
+  const img = e.target.closest('figure img');
+  if (!img) return;
+  const src = img.getAttribute('src');
+  const p = photos.find(x => x.src === src);
+  lbImg.src = src;
+  lbImg.alt = img.getAttribute('alt');
+  lbCap.textContent = p ? p.cap : '';
+  lb.classList.add('open');
+});
 </script>
 
 </body>
